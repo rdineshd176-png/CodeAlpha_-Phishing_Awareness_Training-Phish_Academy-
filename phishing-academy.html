@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phish_Academy— Phishing &amp; Social Engineering Defense Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================= TOKENS ============================= */
+:root{
+  --void:#0A0F1C;
+  --panel:#111a2c;
+  --panel-raised:#1a2439;
+  --panel-raised-2:#212d47;
+  --line:#263252;
+  --line-soft:#1c2842;
+  --text:#eaf0fb;
+  --muted:#8fa0c4;
+  --muted-dim:#5d6c8f;
+  --red:#ff5c5c;
+  --red-dim:#3a2230;
+  --green:#3ddc97;
+  --green-dim:#183429;
+  --amber:#ffb84d;
+  --amber-dim:#3a2c14;
+  --cyan:#5eead4;
+  --cyan-dim:#123331;
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'IBM Plex Sans',-apple-system,sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+  --radius:10px;
+  --maxw:1120px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -10%, #142140 0%, transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 10%, #12241f 0%, transparent 55%),
+    var(--void);
+  color:var(--text);
+  font-family:var(--font-body);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--font-display); margin:0; letter-spacing:-0.01em;}
+p{margin:0 0 1em 0;}
+a{color:var(--cyan);}
+::selection{background:var(--cyan); color:#06110f;}
+:focus-visible{outline:2px solid var(--cyan); outline-offset:3px; border-radius:4px;}
+code, .mono{font-family:var(--font-mono);}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+img,svg{max-width:100%;}
+
+/* ============================= TOP BAR ============================= */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(10,15,28,0.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:var(--maxw); margin:0 auto; padding:0 24px;
+  display:flex; align-items:center; gap:18px; height:60px;
+}
+.brand{
+  font-family:var(--font-display); font-weight:700; font-size:1.05rem;
+  color:var(--text); text-decoration:none; white-space:nowrap;
+  display:flex; align-items:center; gap:8px;
+}
+.brand .dot{width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); flex:none;}
+.brand .slash{color:var(--muted-dim); font-weight:500;}
+nav.mainnav{
+  display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; flex:1;
+}
+nav.mainnav::-webkit-scrollbar{display:none;}
+nav.mainnav a{
+  color:var(--muted); text-decoration:none; font-size:0.82rem; font-family:var(--font-mono);
+  padding:8px 10px; border-radius:6px; white-space:nowrap; transition:color .15s, background .15s;
+}
+nav.mainnav a:hover{color:var(--text); background:var(--panel-raised);}
+.hud{
+  font-family:var(--font-mono); font-size:0.72rem; color:var(--muted);
+  border:1px solid var(--line); border-radius:20px; padding:6px 12px;
+  white-space:nowrap; display:flex; align-items:center; gap:8px;
+}
+.hud b{color:var(--cyan); font-weight:600;}
+@media (max-width:820px){ .hud{display:none;} }
+
+/* ============================= HERO ============================= */
+.hero{padding:64px 0 40px; position:relative; overflow:hidden;}
+.hero-grid{display:grid; grid-template-columns:1.05fr 1fr; gap:48px; align-items:center;}
+@media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+.eyebrow{
+  font-family:var(--font-mono); font-size:0.75rem; color:var(--cyan);
+  text-transform:uppercase; letter-spacing:0.14em; margin-bottom:14px; display:flex; align-items:center; gap:8px;
+}
+.eyebrow::before{content:''; width:16px; height:1px; background:var(--cyan);}
+.hero h1{font-size:clamp(2rem,4.4vw,3.1rem); line-height:1.08; font-weight:700;}
+.hero h1 .accent{color:var(--cyan);}
+.hero p.lede{font-size:1.05rem; color:var(--muted); max-width:52ch; margin-top:16px;}
+.cta-row{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap;}
+.btn{
+  font-family:var(--font-mono); font-size:0.84rem; font-weight:500;
+  padding:12px 20px; border-radius:8px; border:1px solid var(--line);
+  cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+  transition:transform .15s, border-color .15s, background .15s;
+  background:var(--panel-raised); color:var(--text);
+}
+.btn:hover{transform:translateY(-1px); border-color:var(--muted-dim);}
+.btn.primary{background:var(--cyan); color:#06211d; border-color:var(--cyan); font-weight:600;}
+.btn.primary:hover{background:#7ff2de;}
+.btn.danger{background:var(--red); color:#2a0a0a; border-color:var(--red);}
+.btn.ghost{background:transparent;}
+.btn:disabled{opacity:0.4; cursor:not-allowed; transform:none;}
+
+/* hero scanning email mock */
+.scan-card{
+  background:var(--panel); border:1px solid var(--line); border-radius:14px;
+  padding:0; overflow:hidden; box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  position:relative;
+}
+.scan-titlebar{
+  display:flex; align-items:center; gap:8px; padding:10px 14px;
+  border-bottom:1px solid var(--line); background:var(--panel-raised);
+  font-family:var(--font-mono); font-size:0.7rem; color:var(--muted-dim);
+}
+.scan-titlebar span.tdot{width:9px; height:9px; border-radius:50%; background:var(--line-soft); display:inline-block;}
+.scan-body{padding:22px; position:relative;}
+.scan-line-wrap{position:absolute; inset:0; overflow:hidden; pointer-events:none; border-radius:0 0 14px 14px;}
+.scan-beam{
+  position:absolute; left:0; right:0; height:70px;
+  background:linear-gradient(180deg, transparent, rgba(94,234,212,0.16) 40%, rgba(94,234,212,0.35) 50%, rgba(94,234,212,0.16) 60%, transparent);
+  animation:scandown 5s ease-in-out infinite;
+}
+@keyframes scandown{
+  0%{ top:-80px; }
+  50%{ top:100%; }
+  50.01%{ top:-80px; }
+  100%{ top:-80px; }
+}
+.mail-row{display:flex; gap:10px; padding:7px 0; font-size:0.85rem; border-bottom:1px dashed var(--line-soft);}
+.mail-row:last-child{border-bottom:none;}
+.mail-label{font-family:var(--font-mono); font-size:0.68rem; color:var(--muted-dim); width:56px; flex:none; padding-top:2px;}
+.mail-val{color:var(--text); font-family:var(--font-mono); font-size:0.8rem; word-break:break-all;}
+.mail-val .bad{color:var(--red);}
+.flag-chip{
+  display:inline-flex; align-items:center; gap:5px; font-family:var(--font-mono); font-size:0.65rem;
+  color:var(--red); background:var(--red-dim); border:1px solid rgba(255,92,92,0.35);
+  padding:2px 7px; border-radius:20px; margin-left:8px; white-space:nowrap;
+  animation:popin .4s ease both;
+}
+.flag-chip.f1{animation-delay:.6s;} .flag-chip.f2{animation-delay:1.6s;} .flag-chip.f3{animation-delay:2.6s;} .flag-chip.f4{animation-delay:3.6s;}
+@keyframes popin{ from{opacity:0; transform:translateY(-3px) scale(.9);} to{opacity:1; transform:none;} }
+.mail-body-text{color:var(--muted); font-size:0.86rem; margin-top:10px; line-height:1.6;}
+.mail-cta{margin-top:12px; display:inline-block; font-family:var(--font-mono); font-size:0.78rem; color:#06211d; background:var(--amber); padding:8px 14px; border-radius:6px; font-weight:600;}
+
+/* ============================= SECTIONS ============================= */
+section.block{padding:76px 0; border-top:1px solid var(--line-soft); position:relative;}
+.block-head{display:flex; gap:20px; align-items:baseline; margin-bottom:36px; flex-wrap:wrap;}
+.case-tab{
+  font-family:var(--font-mono); font-size:0.72rem; color:var(--void); background:var(--cyan);
+  padding:4px 10px; border-radius:5px; font-weight:600; letter-spacing:0.03em; flex:none;
+}
+.block-head h2{font-size:clamp(1.5rem,2.6vw,2rem);}
+.block-intro{color:var(--muted); max-width:70ch; margin-bottom:36px; font-size:0.98rem;}
+
+/* generic panel/card */
+.panel{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px;
+}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+.grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+@media (max-width:900px){ .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;} }
+
+/* --- EML-01 annotated email --- */
+.annot-email{background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+.annot-email .scan-titlebar{background:var(--panel-raised);}
+.annot-body{padding:24px;}
+.aline{border-bottom:1px dashed var(--line-soft); padding:12px 0;}
+.aline:last-child{border-bottom:none;}
+.aline-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;}
+.aline-main{font-family:var(--font-mono); font-size:0.86rem; color:var(--text); word-break:break-word;}
+.aline-tag{font-family:var(--font-mono); font-size:0.66rem; color:var(--muted-dim); text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px;}
+.flagbtn{
+  font-family:var(--font-mono); font-size:0.68rem; color:var(--red); background:var(--red-dim);
+  border:1px solid rgba(255,92,92,0.4); border-radius:20px; padding:4px 10px; cursor:pointer; flex:none;
+  display:inline-flex; align-items:center; gap:5px;
+}
+.flagbtn:hover{background:rgba(255,92,92,0.22);}
+.flagbtn[aria-expanded="true"]{background:var(--red); color:#2a0a0a;}
+.aline-explain{
+  display:none; margin-top:10px; padding:12px 14px; background:var(--red-dim); border-left:3px solid var(--red);
+  border-radius:0 8px 8px 0; font-size:0.88rem; color:#ffd7d7;
+}
+.aline-explain.open{display:block;}
+.aline.body-text{font-family:var(--font-body); color:var(--muted); font-size:0.92rem;}
+
+/* --- WEB-02 url compare --- */
+.url-compare{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+@media (max-width:800px){ .url-compare{grid-template-columns:1fr;} }
+.url-card{border-radius:12px; overflow:hidden; border:1px solid var(--line);}
+.url-card.legit{box-shadow:0 0 0 1px var(--green) inset;}
+.url-card.fake{box-shadow:0 0 0 1px var(--red) inset;}
+.url-status{
+  font-family:var(--font-mono); font-size:0.72rem; padding:9px 14px; display:flex; align-items:center; gap:8px; font-weight:600;
+}
+.url-status.legit{background:var(--green-dim); color:var(--green);}
+.url-status.fake{background:var(--red-dim); color:var(--red);}
+.url-bar{
+  background:var(--panel-raised); padding:16px; font-family:var(--font-mono); font-size:0.92rem;
+  word-break:break-all; border-bottom:1px solid var(--line);
+}
+.url-bar .h1{color:var(--muted-dim);}
+.url-bar .dom-ok{color:var(--green); font-weight:600;}
+.url-bar .dom-bad{color:var(--red); font-weight:600; text-decoration:underline wavy rgba(255,92,92,0.6);}
+.url-notes{padding:16px; background:var(--panel); font-size:0.86rem; color:var(--muted);}
+.url-notes li{margin-bottom:6px;}
+
+/* --- SOC-03 tactic cards using details/summary --- */
+.tactic-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+@media (max-width:800px){ .tactic-grid{grid-template-columns:1fr;} }
+details.tactic{
+  background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px;
+  transition:border-color .15s;
+}
+details.tactic[open]{border-color:var(--cyan);}
+details.tactic summary{
+  cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  font-family:var(--font-display); font-weight:600; font-size:1rem;
+}
+details.tactic summary::-webkit-details-marker{display:none;}
+details.tactic summary .idx{font-family:var(--font-mono); font-size:0.7rem; color:var(--cyan); margin-right:8px;}
+details.tactic summary .chevron{color:var(--muted-dim); transition:transform .2s; flex:none;}
+details.tactic[open] summary .chevron{transform:rotate(90deg);}
+.tactic-body{margin-top:12px; color:var(--muted); font-size:0.9rem;}
+.tactic-example{
+  margin-top:10px; padding:10px 12px; background:var(--panel-raised); border-radius:8px;
+  font-size:0.84rem; color:var(--text); border-left:3px solid var(--amber);
+}
+.tactic-example b{color:var(--amber); font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; display:block; margin-bottom:4px;}
+
+/* --- CASE-04 case files --- */
+.case-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
+@media (max-width:800px){ .case-grid{grid-template-columns:1fr;} }
+.case-file{
+  background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; position:relative;
+}
+.case-file::before{
+  content:'CASE FILE'; position:absolute; top:14px; right:16px; font-family:var(--font-mono); font-size:0.6rem;
+  color:var(--muted-dim); letter-spacing:0.12em;
+}
+.case-title{font-family:var(--font-display); font-weight:600; font-size:1.08rem; margin-bottom:2px; padding-right:70px;}
+.case-year{font-family:var(--font-mono); font-size:0.74rem; color:var(--cyan); margin-bottom:14px; display:block;}
+.case-field{display:flex; gap:10px; margin-bottom:8px; font-size:0.86rem;}
+.case-field .k{font-family:var(--font-mono); font-size:0.68rem; color:var(--muted-dim); width:74px; flex:none; padding-top:2px; text-transform:uppercase;}
+.case-field .v{color:var(--muted);}
+.case-lesson{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line-soft); font-size:0.86rem; color:var(--text);}
+.case-lesson b{color:var(--green);}
+
+/* --- SHIELD-05 checklist --- */
+.shield-wrap{display:grid; grid-template-columns:1.3fr 0.8fr; gap:28px; align-items:start;}
+@media (max-width:850px){ .shield-wrap{grid-template-columns:1fr;} }
+.checklist{display:flex; flex-direction:column; gap:2px;}
+.check-item{
+  display:flex; align-items:flex-start; gap:12px; padding:12px 14px; border-radius:8px; cursor:pointer;
+  transition:background .15s;
+}
+.check-item:hover{background:var(--panel);}
+.check-item input{margin-top:3px; width:16px; height:16px; accent-color:var(--green); flex:none;}
+.check-item .txt{font-size:0.92rem;}
+.check-item .txt b{display:block; color:var(--text); font-size:0.94rem; margin-bottom:2px;}
+.check-item .txt span{color:var(--muted); font-size:0.85rem;}
+.shield-meter-card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px; text-align:center; position:sticky; top:80px;}
+.shield-ring{width:150px; height:150px; margin:0 auto 14px;}
+.shield-pct{font-family:var(--font-mono); font-size:2rem; font-weight:600; color:var(--green);}
+.shield-label{font-family:var(--font-mono); font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-top:4px;}
+
+/* --- SIM-06 inbox --- */
+.inbox-shell{background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+.inbox-toolbar{
+  display:flex; justify-content:space-between; align-items:center; padding:14px 18px; background:var(--panel-raised);
+  border-bottom:1px solid var(--line); font-family:var(--font-mono); font-size:0.78rem; color:var(--muted); gap:12px; flex-wrap:wrap;
+}
+.sim-item{border-bottom:1px solid var(--line-soft);}
+.sim-item:last-child{border-bottom:none;}
+.sim-summary{
+  display:grid; grid-template-columns:22px 1fr auto; gap:14px; align-items:center; padding:16px 18px; cursor:pointer;
+}
+.sim-summary:hover{background:var(--panel-raised);}
+.sim-status-dot{width:10px; height:10px; border-radius:50%; background:var(--line-soft); flex:none;}
+.sim-status-dot.done-correct{background:var(--green); box-shadow:0 0 6px var(--green);}
+.sim-status-dot.done-wrong{background:var(--red); box-shadow:0 0 6px var(--red);}
+.sim-from{font-weight:600; font-size:0.92rem;}
+.sim-subject{color:var(--muted); font-size:0.85rem; margin-top:2px;}
+.sim-badge{font-family:var(--font-mono); font-size:0.68rem; color:var(--muted-dim); border:1px solid var(--line); border-radius:12px; padding:3px 9px; white-space:nowrap;}
+.sim-detail{display:none; padding:0 18px 22px 54px;}
+.sim-detail.open{display:block;}
+.sim-mailbody{
+  background:var(--void); border:1px solid var(--line-soft); border-radius:8px; padding:16px 18px; font-size:0.9rem; margin-bottom:16px;
+}
+.sim-mailbody .mrow{display:flex; gap:8px; font-family:var(--font-mono); font-size:0.78rem; color:var(--muted-dim); margin-bottom:4px;}
+.sim-mailbody .mrow b{color:var(--muted); font-weight:500;}
+.sim-mailbody .mtext{margin-top:10px; color:var(--text); line-height:1.6;}
+.sim-choice-row{display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;}
+.choice-btn{
+  font-family:var(--font-mono); font-size:0.82rem; padding:9px 16px; border-radius:7px; border:1px solid var(--line);
+  background:var(--panel-raised); color:var(--text); cursor:pointer;
+}
+.choice-btn.sel-phish{background:var(--red-dim); border-color:var(--red); color:var(--red);}
+.choice-btn.sel-legit{background:var(--green-dim); border-color:var(--green); color:var(--green);}
+.flag-select{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+.flag-opt{
+  font-family:var(--font-mono); font-size:0.75rem; padding:6px 12px; border-radius:20px; border:1px solid var(--line);
+  background:var(--panel-raised); color:var(--muted); cursor:pointer;
+}
+.flag-opt.picked{background:var(--amber-dim); border-color:var(--amber); color:var(--amber);}
+.sim-feedback{
+  padding:12px 14px; border-radius:8px; font-size:0.87rem; margin-top:8px; display:none;
+}
+.sim-feedback.show{display:block;}
+.sim-feedback.good{background:var(--green-dim); color:#c9ffe8; border-left:3px solid var(--green);}
+.sim-feedback.bad{background:var(--red-dim); color:#ffd7d7; border-left:3px solid var(--red);}
+
+/* --- QZ-07 quiz --- */
+.quiz-shell{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:28px; max-width:720px;}
+.quiz-progress-row{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; font-family:var(--font-mono); font-size:0.76rem; color:var(--muted);}
+.quiz-bar{height:4px; background:var(--line-soft); border-radius:4px; overflow:hidden; margin-bottom:22px;}
+.quiz-bar-fill{height:100%; background:var(--cyan); transition:width .3s;}
+.quiz-q{font-size:1.12rem; font-weight:600; margin-bottom:18px; font-family:var(--font-display);}
+.quiz-opts{display:flex; flex-direction:column; gap:10px; margin-bottom:18px;}
+.quiz-opt{
+  text-align:left; padding:13px 16px; border-radius:8px; border:1px solid var(--line); background:var(--panel-raised);
+  color:var(--text); cursor:pointer; font-size:0.94rem; font-family:var(--font-body); display:flex; gap:10px; align-items:flex-start;
+}
+.quiz-opt:hover{border-color:var(--muted-dim);}
+.quiz-opt .letter{font-family:var(--font-mono); color:var(--muted-dim); flex:none;}
+.quiz-opt.correct{border-color:var(--green); background:var(--green-dim);}
+.quiz-opt.incorrect{border-color:var(--red); background:var(--red-dim);}
+.quiz-opt:disabled{cursor:default;}
+.quiz-explain{
+  display:none; padding:14px 16px; border-radius:8px; background:var(--panel-raised); border-left:3px solid var(--cyan);
+  font-size:0.88rem; color:var(--muted); margin-bottom:16px;
+}
+.quiz-explain.show{display:block;}
+.quiz-score-screen{text-align:center; padding:20px 0;}
+.quiz-score-num{font-family:var(--font-mono); font-size:3rem; font-weight:600; color:var(--cyan);}
+
+/* --- BOARD-08 leaderboard/certificate --- */
+.board-wrap{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+@media (max-width:850px){ .board-wrap{grid-template-columns:1fr;} }
+table.lb{width:100%; border-collapse:collapse; font-size:0.9rem;}
+table.lb th{
+  font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted-dim);
+  text-align:left; padding:8px 10px; border-bottom:1px solid var(--line);
+}
+table.lb td{padding:10px; border-bottom:1px solid var(--line-soft);}
+table.lb td.rank{font-family:var(--font-mono); color:var(--cyan); width:34px;}
+table.lb td.score{font-family:var(--font-mono); text-align:right; color:var(--green);}
+.field-row{display:flex; gap:10px; margin-bottom:12px;}
+.field-row input{
+  flex:1; background:var(--void); border:1px solid var(--line); border-radius:8px; padding:11px 14px; color:var(--text);
+  font-family:var(--font-body); font-size:0.92rem;
+}
+.certificate{
+  border:2px solid var(--cyan); border-radius:12px; padding:30px; text-align:center;
+  background:linear-gradient(160deg, rgba(94,234,212,0.06), transparent 60%);
+}
+.certificate .cert-eyebrow{font-family:var(--font-mono); font-size:0.7rem; letter-spacing:.14em; color:var(--cyan); text-transform:uppercase;}
+.certificate h3{font-size:1.6rem; margin:10px 0 4px;}
+.certificate .cert-name{font-family:var(--font-display); font-size:1.5rem; color:var(--cyan); margin:14px 0;}
+.certificate .cert-meta{font-family:var(--font-mono); font-size:0.78rem; color:var(--muted); margin-top:16px;}
+.locked-note{font-size:0.86rem; color:var(--muted-dim); font-style:italic;}
+
+/* misc */
+.pill{font-family:var(--font-mono); font-size:0.7rem; padding:3px 9px; border-radius:20px; border:1px solid var(--line); color:var(--muted);}
+.note-box{
+  background:var(--panel); border:1px dashed var(--line); border-radius:8px; padding:14px 16px; font-size:0.84rem; color:var(--muted-dim); margin-top:20px;
+}
+footer{border-top:1px solid var(--line-soft); padding:40px 0; text-align:center; color:var(--muted-dim); font-size:0.82rem; font-family:var(--font-mono);}
+.toast{
+  position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--panel-raised-2);
+  border:1px solid var(--cyan); color:var(--text); padding:12px 20px; border-radius:8px; font-family:var(--font-mono);
+  font-size:0.82rem; opacity:0; pointer-events:none; transition:all .25s; z-index:100;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand"><span class="dot"></span>PHISH<span class="slash">//</span>ACADEMY</a>
+    <nav class="mainnav">
+      <a href="#eml-01">Emails</a>
+      <a href="#web-02">Websites</a>
+      <a href="#soc-03">Tactics</a>
+      <a href="#case-04">Case Files</a>
+      <a href="#shield-05">Best Practices</a>
+      <a href="#sim-06">Simulator</a>
+      <a href="#qz-07">Quiz</a>
+      <a href="#board-08">Leaderboard</a>
+    </nav>
+    <div class="hud" id="hudReadout">CLEARANCE <b>0/2</b> MODULES</div>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ============================= HERO ============================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Security Awareness Training</div>
+      <h1>Learn to spot the <span class="accent">phish</span> before it hooks you.</h1>
+      <p class="lede">An interactive course on phishing emails, spoofed websites, and the social engineering tactics behind them — with a hands-on inbox simulator, a scored knowledge check, and a live leaderboard.</p>
+      <div class="cta-row">
+        <a href="#sim-06" class="btn primary">Enter the Simulator →</a>
+        <a href="#eml-01" class="btn ghost">Start Learning</a>
+      </div>
+    </div>
+    <div class="scan-card">
+      <div class="scan-titlebar"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>&nbsp;&nbsp;inbox — scanning message…</div>
+      <div class="scan-body">
+        <div class="mail-row"><span class="mail-label">FROM</span><span class="mail-val">"Nimbus Bank Security" &lt;<span class="bad">alerts@nimbusbank-verify-account.com</span>&gt;<span class="flag-chip f1">⚑ lookalike domain</span></span></div>
+        <div class="mail-row"><span class="mail-label">SUBJECT</span><span class="mail-val">Urgent: unusual sign-in detected — verify within 2 hours<span class="flag-chip f2">⚑ manufactured urgency</span></span></div>
+        <div class="mail-row"><span class="mail-label">LINK</span><span class="mail-val bad">hxxps://nimbusbank.account-secure-check.com/login<span class="flag-chip f3">⚑ mismatched URL</span></span></div>
+        <div class="mail-body-text">"Dear Customer, we detected unusual activity on your account.<span class="flag-chip f4">⚑ generic greeting</span> Confirm your identity now to avoid suspension."</div>
+        <span class="mail-cta">Verify My Account →</span>
+        <div class="scan-line-wrap"><div class="scan-beam"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= EML-01 ============================= -->
+<section class="block" id="eml-01">
+  <div class="wrap">
+    <div class="block-head"><span class="case-tab">EML-01</span><h2>Recognize phishing emails</h2></div>
+    <p class="block-intro">Most phishing emails share a handful of tells. Click each flag below to see exactly what gives this one away — the same pattern shows up in almost every phishing campaign, just with different branding.</p>
+
+    <div class="annot-email">
+      <div class="scan-titlebar"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>&nbsp;&nbsp;message-preview.eml</div>
+      <div class="annot-body">
+
+        <div class="aline">
+          <div class="aline-top">
+            <div><div class="aline-tag">From</div><div class="aline-main">"CloudPeak IT Helpdesk" &lt;helpdesk@cloudpeak-support-team.net&gt;</div></div>
+            <button class="flagbtn" data-target="ex1" aria-expanded="false">⚑ Sender domain</button>
+          </div>
+          <div class="aline-explain" id="ex1">CloudPeak's real domain is <code>cloudpeak.com</code>. This message comes from an unrelated domain, <code>cloudpeak-support-team.net</code>, registered just to look official. Always check the part right before the first slash — the actual domain — not just the display name.</div>
+        </div>
+
+        <div class="aline">
+          <div class="aline-top">
+            <div><div class="aline-tag">Subject</div><div class="aline-main">Action required: your password expires in 2 hours</div></div>
+            <button class="flagbtn" data-target="ex2" aria-expanded="false">⚑ Urgency</button>
+          </div>
+          <div class="aline-explain" id="ex2">A tight countdown is designed to trigger a fast, emotional reaction instead of careful thinking. Real IT deadlines are almost never measured in hours, and legitimate password-expiry notices don't threaten instant lockout.</div>
+        </div>
+
+        <div class="aline">
+          <div class="aline-top">
+            <div><div class="aline-tag">Greeting</div><div class="aline-main">Dear Valued Employee,</div></div>
+            <button class="flagbtn" data-target="ex3" aria-expanded="false">⚑ Generic greeting</button>
+          </div>
+          <div class="aline-explain" id="ex3">Your real IT team knows your name. Mass phishing campaigns are sent to thousands of addresses at once, so they default to a generic salutation — or sometimes just your email address.</div>
+        </div>
+
+        <div class="aline body-text">
+          Kindly do the needful and verify your credentials below to avoid account lockout. Failure to comply will result in permanent suspension of your mailbox.
+        </div>
+
+        <div class="aline">
+          <div class="aline-top">
+            <div><div class="aline-tag">Link text shown</div><div class="aline-main">Verify Your Account Now</div></div>
+            <button class="flagbtn" data-target="ex4" aria-expanded="false">⚑ Link mismatch</button>
+          </div>
+          <div class="aline-explain" id="ex4">The visible text says one thing, but hovering over the link (without clicking) reveals the real destination: <code>cloudpeak-sso.verify-portal.io/auth</code>. If the text and the actual link don't match, don't click. On mobile, press and hold a link to preview its destination instead of tapping it.</div>
+        </div>
+
+        <div class="aline">
+          <div class="aline-top">
+            <div><div class="aline-tag">Tone</div><div class="aline-main">"Kindly do the needful… failure to comply…"</div></div>
+            <button class="flagbtn" data-target="ex5" aria-expanded="false">⚑ Odd phrasing</button>
+          </div>
+          <div class="aline-explain" id="ex5">Stiff, slightly-off phrasing, unusual capitalization, or translated-sounding sentences are common in mass phishing kits reused across campaigns and languages. Polished, well-funded campaigns can still get this right — so treat clean grammar as one data point, not proof of legitimacy.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="note-box">Rule of thumb: a message that combines <b>urgency</b> + a request to <b>click a link or open an attachment</b> + something slightly <b>off about the sender</b> is worth a second look before you act on it.</div>
+  </div>
+</section>
+
+<!-- ============================= WEB-02 ============================= -->
+<section class="block" id="web-02">
+  <div class="wrap">
+    <div class="block-head"><span class="case-tab">WEB-02</span><h2>Recognize fake websites</h2></div>
+    <p class="block-intro">Fake login pages are built to be pixel-perfect copies of the real thing. The one part attackers can't fake is the address bar — if you know how to read it, you can spot a spoofed site in seconds.</p>
+
+    <div class="url-compare">
+      <div class="url-card legit">
+        <div class="url-status legit">✓ LEGITIMATE</div>
+        <div class="url-bar"><span class="h1">https://</span><span class="dom-ok">accounts.nimbusbank.com</span><span>/login</span></div>
+        <div class="url-notes">
+          <ul>
+            <li>The domain is exactly <code>nimbusbank.com</code>, with <code>accounts</code> as a subdomain in front of it.</li>
+            <li>The domain sits directly before the first single slash — that's the part that counts.</li>
+            <li>Encrypted (https), from a company you already do business with.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="url-card fake">
+        <div class="url-status fake">✕ SPOOFED</div>
+        <div class="url-bar"><span class="h1">https://</span><span class="dom-bad">nimbusbank.com.secure-login-verify.info</span><span>/session</span></div>
+        <div class="url-notes">
+          <ul>
+            <li>The real domain here is <code>secure-login-verify.info</code> — everything before it, including "nimbusbank.com", is just a subdomain the attacker made up.</li>
+            <li>It still uses https, so the padlock icon shows up normally. <b>A padlock only means the connection is encrypted — it says nothing about who owns the site.</b></li>
+            <li>Designed to look right at a glance, especially on a narrow mobile address bar that truncates long URLs.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:28px;">
+      <div class="panel">
+        <b>Typosquatting</b>
+        <p style="color:var(--muted); font-size:0.88rem; margin-top:8px;">Lookalike domains that swap characters attackers hope you won't notice: <code class="mono">rnicrosoft.com</code> (rn instead of m), <code class="mono">paypa1.com</code> (digit 1 instead of l), or an extra hyphen like <code class="mono">nimbus-bank.com</code>.</p>
+      </div>
+      <div class="panel">
+        <b>Subdomain stuffing</b>
+        <p style="color:var(--muted); font-size:0.88rem; margin-top:8px;">Burying a trusted brand name inside a long subdomain — <code class="mono">nimbusbank.login.id-check.ru</code> — to catch a glance at the start of the address without reading to the actual domain.</p>
+      </div>
+      <div class="panel">
+        <b>Punycode &amp; lookalike letters</b>
+        <p style="color:var(--muted); font-size:0.88rem; margin-top:8px;">Some attacks use characters from other alphabets that render almost identically to Latin letters. If a link looks slightly "off" in a way you can't quite explain, don't click it — type the address yourself instead.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= SOC-03 ============================= -->
+<section class="block" id="soc-03">
+  <div class="wrap">
+    <div class="block-head"><span class="case-tab">SOC-03</span><h2>The social engineering playbook</h2></div>
+    <p class="block-intro">Phishing is just one delivery method for social engineering — the broader art of manipulating people, not systems. Expand each tactic to see how it works and what it sounds like in practice.</p>
+
+    <div class="tactic-grid" id="tacticGrid"></div>
+  </div>
+</section>
+
+<!-- ============================= CASE-04 ============================= -->
+<section class="block" id="case-04">
+  <div class="wrap">
+    <div class="block-head"><span class="case-tab">CASE-04</span><h2>Real-world case files</h2></div>
+    <p class="block-intro">Phishing isn't a hypothetical. These four incidents — publicly documented by courts, journalists, and the companies involved — show how far a single convincing message can go.</p>
+
+    <div class="case-grid" id="caseGrid"></div>
+  </div>
+</section>
+
+<!-- ============================= SHIELD-05 ============================= -->
+<section class="block" id="shield-05">
+  <div class="wrap">
+    <div class="block-head"><span class="case-tab">SHIELD-05</span><h2>Best practices checklist</h2></div>
+    <p class="block-intro">Check off the habits you already follow. Your progress is saved automatically and builds your shield score below.</p>
+
+    <div class="shield-wrap">
+      <div class="checklist" id="checklist"></div>
+      <div class="shield-meter-card">
+        <svg class="shield-ring" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#1c2842" stroke-width="10"/>
+          <circle id="ringFill" cx="60" cy="60" r="52" fill="none" stroke="#3ddc97" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/>
+        </svg>
+        <div class="shield-pct" id="shieldPct">0%</div>
+        <div class="shield-label">Shield strength</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= SIM-06 ============================= -->
+<section class="block" id="sim-06">
+  <div class="wrap">
+    <div class="block-head"><span class="case-tab">SIM-06</span><h2>Inbox triage simulator</h2></div>
+    <p class="block-intro">Eight messages just landed. Open each one, decide phishing or legitimate, and — for anything you flag as phishing — mark the red flags you spot. This mirrors the judgment calls you'll make in a real inbox.</p>
+
+    <div class="inbox-shell">
+      <div class="inbox-toolbar">
+        <span>INBOX — <span id="simRemaining">8</span> unread</span>
+        <span id="simScoreReadout">SCORE: <b class="mono" style="color:var(--cyan)">0</b> / 130</span>
+      </div>
+      <div id="simList"></div>
+    </div>
+    <div class="note-box" id="simSummaryBox" style="display:none;"></div>
+  </div>
+</section>
+
+<!-- ============================= QZ-07 ============================= -->
+<section class="block" id="qz-07">
+  <div class="wrap">
+    <div class="block-head"><span class="case-tab">QZ-07</span><h2>Knowledge check</h2></div>
+    <p class="block-intro">15 questions covering recognition, social engineering, and defense. Instant feedback after each answer.</p>
+
+    <div class="quiz-shell" id="quizShell"></div>
+  </div>
+</section>
+
+<!-- ============================= BOARD-08 ============================= -->
+<section class="block" id="board-08">
+  <div class="wrap">
+    <div class="block-head"><span class="case-tab">BOARD-08</span><h2>Leaderboard &amp; certificate</h2></div>
+    <p class="block-intro">Combine your simulator and quiz scores and add yourself to the board. <span class="pill">Leaderboard entries are visible to everyone using this module.</span></p>
+
+    <div class="board-wrap">
+      <div class="panel">
+        <h3 style="margin-bottom:14px; font-size:1.05rem;">Top defenders</h3>
+        <table class="lb" id="lbTable">
+          <thead><tr><th>#</th><th>Name</th><th style="text-align:right;">Score</th></tr></thead>
+          <tbody id="lbBody"></tbody>
+        </table>
+        <div class="field-row" style="margin-top:18px;">
+          <input type="text" id="lbNameInput" placeholder="Your name or handle" maxlength="24">
+          <button class="btn primary" id="lbSubmitBtn">Submit score</button>
+        </div>
+        <div class="locked-note" id="lbLockedNote">Complete the simulator and quiz below to unlock submission.</div>
+      </div>
+
+      <div>
+        <div class="certificate" id="certBox">
+          <div class="cert-eyebrow">Certificate of Completion</div>
+          <h3>Phishing Defense Training</h3>
+          <div class="cert-name" id="certName">— complete the course to unlock —</div>
+          <p style="color:var(--muted); font-size:0.9rem;">has demonstrated the ability to recognize phishing emails, spoofed websites, and common social engineering tactics.</p>
+          <div class="cert-meta" id="certMeta"></div>
+          <div class="cta-row" style="justify-content:center; margin-top:18px;">
+            <button class="btn primary" id="certDownloadBtn" disabled>⬇ Download PDF certificate</button>
+          </div>
+          <div class="locked-note" id="certLockedNote" style="margin-top:10px;">Your results PDF generates automatically the moment you finish both the simulator and the quiz (as long as a name is entered above). You can also re-download anytime with this button.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Phish_Academy— a training exercise. All companies, senders, and incidents in the simulator are fictional. Case files reference real, publicly reported incidents.
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ============================================================
+   STORAGE LAYER (backend) — window.storage persistence
+   ============================================================ */
+const DEFAULT_PROGRESS = { checklist: [], quizBest: 0, quizAttempts: 0, simBest: 0, simDone: false, quizDone: false };
+
+async function loadProgress(){
+  try{
+    const r = await window.storage.get('progress', false);
+    return r ? JSON.parse(r.value) : structuredClone(DEFAULT_PROGRESS);
+  }catch(e){ return structuredClone(DEFAULT_PROGRESS); }
+}
+async function saveProgress(p){
+  try{ await window.storage.set('progress', JSON.stringify(p), false); }catch(e){ console.error('save failed', e); }
+}
+async function loadLeaderboard(){
+  try{
+    const r = await window.storage.get('leaderboard', true);
+    return r ? JSON.parse(r.value) : [];
+  }catch(e){ return []; }
+}
+async function pushLeaderboard(entry){
+  try{
+    let board = await loadLeaderboard();
+    board.push(entry);
+    board.sort((a,b)=>b.score-a.score);
+    board = board.slice(0,10);
+    await window.storage.set('leaderboard', JSON.stringify(board), true);
+    return board;
+  }catch(e){ console.error('leaderboard save failed', e); return []; }
+}
+
+let PROGRESS = structuredClone(DEFAULT_PROGRESS);
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+function updateHUD(){
+  let done = 0;
+  if(PROGRESS.simDone) done++;
+  if(PROGRESS.quizDone) done++;
+  document.getElementById('hudReadout').innerHTML = `CLEARANCE <b>${done}/2</b> MODULES`;
+}
+
+/* ============================================================
+   EML-01 — flag toggles
+   ============================================================ */
+document.querySelectorAll('.flagbtn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const target = document.getElementById(btn.dataset.target);
+    const open = target.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true':'false');
+  });
+});
+
+/* ============================================================
+   SOC-03 — tactics data
+   ============================================================ */
+const TACTICS = [
+  {name:"Pretexting", def:"Inventing a believable fake scenario or identity — a new IT vendor, an auditor, a stranded coworker — to justify an unusual request for information or access.", example:"\"Hi, this is Alex from Corporate Insurance — we're finalizing your benefits file and just need to confirm your employee ID and date of birth.\""},
+  {name:"Baiting", def:"Dangling something enticing — a gift card, a free download, a found USB drive — to lure the target into an action that compromises them.", example:"An unlabeled USB drive left in the break room, or an email promising a \"$500 reward\" for a two-minute survey that harvests your login."},
+  {name:"Quid pro quo", def:"Offering a service or favor in exchange for information or access, often posing as tech support offering to \"fix\" a problem you didn't report.", example:"\"We're calling to patch a security vulnerability on your machine — just install this remote-access tool so we can walk you through it.\""},
+  {name:"Tailgating / piggybacking", def:"Physically following an authorized person through a secure door without their own badge, relying on politeness or a plausible reason.", example:"Someone in a delivery uniform, arms full of boxes, asking you to hold the badge-access door open for them."},
+  {name:"Vishing (voice phishing)", def:"Social engineering over a phone call, often spoofing a trusted caller ID and creating urgency that's harder to fact-check mid-conversation than an email.", example:"A caller claiming to be from \"IT Security\" asks you to read back the one-time code that just texted to your phone."},
+  {name:"Smishing (SMS phishing)", def:"Phishing delivered by text message, frequently impersonating delivery services, banks, or toll agencies with a short link.", example:"\"Your package could not be delivered. Reschedule here: [short link]\" — sent to a number that has nothing to do with any real order."},
+  {name:"Authority & urgency", def:"Two of the most reliable psychological levers: impersonating someone senior or official, and creating a ticking clock so the target acts before verifying.", example:"An email that appears to be from the CEO, marked urgent, asking finance to process a wire transfer before end of day."},
+  {name:"Spear phishing & whaling", def:"Highly targeted phishing built on real research about the victim (spear phishing) or aimed specifically at executives and other high-value \"big fish\" (whaling).", example:"A message referencing a real project name and a colleague's real title, asking the target to review an \"updated contract.\""},
+];
+const tacticGrid = document.getElementById('tacticGrid');
+TACTICS.forEach((t,i)=>{
+  const d = document.createElement('details');
+  d.className = 'tactic';
+  d.innerHTML = `<summary><span><span class="idx">${String(i+1).padStart(2,'0')}</span>${t.name}</span><span class="chevron">▸</span></summary>
+    <div class="tactic-body">${t.def}<div class="tactic-example"><b>Sounds like</b>${t.example}</div></div>`;
+  tacticGrid.appendChild(d);
+});
+
+/* ============================================================
+   CASE-04 — case files (real, publicly reported incidents)
+   ============================================================ */
+const CASES = [
+  {title:"The $120M fake-invoice scheme", year:"2013–2015", vector:"Business email compromise via a spoofed vendor", target:"Two major U.S. tech companies", impact:"Over $120M wired to attacker-controlled accounts before recovery efforts clawed back a portion of it.", lesson:"A perpetrator set up a shell company impersonating a real hardware supplier both firms already paid regularly, then sent convincing fake invoices, contracts, and executive signatures for over two years before anyone caught on."},
+  {title:"The $46.7M CEO fraud", year:"2015", vector:"Executive impersonation email to the finance department", target:"A U.S. networking equipment manufacturer", impact:"$46.7M transferred from a Hong Kong subsidiary to overseas accounts; roughly a third was later recovered.", lesson:"Attackers impersonated company executives to convince finance staff to wire funds. No system was hacked — only a person's trust in an urgent-looking email."},
+  {title:"The phone call that hijacked verified accounts", year:"2020", vector:"Phone-based spear phishing (vishing) targeting employees", target:"A major social media platform", impact:"Dozens of high-profile accounts compromised in hours and used to push a cryptocurrency scam.", lesson:"Attackers researched employees on professional networking sites, then called posing as internal IT to harvest credentials — proving voice calls can bypass defenses built only for email."},
+  {title:"The HVAC vendor that opened the door", year:"2013", vector:"Phishing email to a third-party contractor", target:"A major U.S. retailer, via its refrigeration/HVAC vendor", impact:"Roughly 40 million payment cards and 70 million customer records exposed.", lesson:"The retailer itself wasn't phished — a small vendor with network access was. It's a textbook case for why third-party access needs the same scrutiny as employee access."},
+];
+const caseGrid = document.getElementById('caseGrid');
+CASES.forEach(c=>{
+  const el = document.createElement('div');
+  el.className = 'case-file';
+  el.innerHTML = `<div class="case-title">${c.title}</div><span class="case-year">${c.year}</span>
+    <div class="case-field"><span class="k">Vector</span><span class="v">${c.vector}</span></div>
+    <div class="case-field"><span class="k">Target</span><span class="v">${c.target}</span></div>
+    <div class="case-field"><span class="k">Impact</span><span class="v">${c.impact}</span></div>
+    <div class="case-lesson"><b>Lesson —</b> ${c.lesson}</div>`;
+  caseGrid.appendChild(el);
+});
+
+/* ============================================================
+   SHIELD-05 — checklist
+   ============================================================ */
+const CHECKLIST = [
+  {id:'hover', t:'Hover before you click', d:'Preview a link\'s real destination before clicking, on desktop or mobile.'},
+  {id:'domain', t:'Verify the sender\'s domain', d:'Check what comes right before the first slash, not just the display name.'},
+  {id:'macro', t:'Never enable macros on request', d:'"Enable Content" on an unexpected document is a common malware trigger.'},
+  {id:'mfa', t:'Use multi-factor authentication everywhere', d:'Even a phished password becomes far less useful to an attacker.'},
+  {id:'pwmanager', t:'Use a password manager', d:'It won\'t autofill credentials on a lookalike domain — a built-in phishing check.'},
+  {id:'verify-channel', t:'Verify unusual requests out-of-band', d:'Call a known number or walk over — never use contact info from the suspicious message itself.'},
+  {id:'urgency', t:'Slow down when you feel pressured', d:'Manufactured urgency is one of the most reliable phishing tells.'},
+  {id:'update', t:'Keep software and browsers updated', d:'Patches close the holes malicious attachments and links try to exploit.'},
+  {id:'report', t:'Report suspicious messages', d:'Reporting to IT/security protects your whole organization, not just you.'},
+  {id:'attachment', t:'Treat unexpected attachments with suspicion', d:'Especially invoices, shipping notices, or "urgent documents" you didn\'t request.'},
+];
+const checklistEl = document.getElementById('checklist');
+CHECKLIST.forEach(item=>{
+  const row = document.createElement('label');
+  row.className = 'check-item';
+  row.innerHTML = `<input type="checkbox" data-id="${item.id}"><div class="txt"><b>${item.t}</b><span>${item.d}</span></div>`;
+  checklistEl.appendChild(row);
+});
+function renderShield(){
+  const total = CHECKLIST.length;
+  const done = PROGRESS.checklist.length;
+  const pct = Math.round((done/total)*100);
+  document.getElementById('shieldPct').textContent = pct + '%';
+  const circumference = 326.7;
+  document.getElementById('ringFill').style.strokeDashoffset = circumference - (circumference*pct/100);
+  document.querySelectorAll('.check-item input').forEach(cb=>{
+    cb.checked = PROGRESS.checklist.includes(cb.dataset.id);
+  });
+}
+checklistEl.addEventListener('change', async (e)=>{
+  if(e.target.matches('input[type=checkbox]')){
+    const id = e.target.dataset.id;
+    if(e.target.checked){ if(!PROGRESS.checklist.includes(id)) PROGRESS.checklist.push(id); }
+    else{ PROGRESS.checklist = PROGRESS.checklist.filter(x=>x!==id); }
+    renderShield();
+    await saveProgress(PROGRESS);
+  }
+});
+
+/* ============================================================
+   SIM-06 — inbox triage simulator
+   ============================================================ */
+const SIM_EMAILS = [
+  {
+    id:'s1', from:'"Nimbus Bank Security" <alerts@nimbusbank-verify-account.com>', subject:'Urgent: unusual sign-in detected — verify now',
+    body:'Dear Customer, we detected an unusual sign-in attempt on your account from a new device. Verify your identity within 2 hours or your account will be temporarily suspended. Click below to confirm your details.',
+    isPhish:true,
+    flags:['domain','urgency','greeting','link'],
+  },
+  {
+    id:'s2', from:'"Nimbus Bank" <no-reply@nimbusbank.com>', subject:'Your monthly e-statement is ready',
+    body:'Hi Jordan, your March e-statement is now available. As always, please log in directly at nimbusbank.com (don\'t click links in emails) to view your statement in the Documents tab.',
+    isPhish:false, flags:[],
+  },
+  {
+    id:'s3', from:'"CloudPeak IT Helpdesk" <helpdesk@cloudpeak-support-team.net>', subject:'Action required: your password expires in 2 hours',
+    body:'Kindly do the needful and verify your credentials using the link below to avoid lockout of you account. Failure to comply will result in permanent suspension of your mailbox access.',
+    isPhish:true, flags:['domain','urgency','grammar','link'],
+  },
+  {
+    id:'s4', from:'"Priya Nair, People Team" <priya.nair@vertexcorp.com>', subject:'Reminder: benefits enrollment closes Friday',
+    body:'Hi team, just a reminder that open enrollment closes this Friday at 5pm. No need to click anything here — log into the HR portal through the usual bookmark to make your selections. Reach out if you have questions!',
+    isPhish:false, flags:[],
+  },
+  {
+    id:'s5', from:'"SwiftShip Courier" <no-reply@swiftship-delivery-alert.com>', subject:'We could not deliver your package — $2.50 redelivery fee',
+    body:'Dear Customer, your package could not be delivered due to an incomplete address. A small redelivery fee of $2.50 is required within 24 hours or your item will be returned to sender. Pay now to reschedule delivery.',
+    isPhish:true, flags:['domain','urgency','greeting','link'],
+  },
+  {
+    id:'s6', from:'"Marcus Whitfield, CEO" <marcus.whitfield@vertexcorp-exec.io>', subject:'Quick favor — confidential',
+    body:'I need you to pick up 5 gift cards for a client appreciation event, $200 each. I\'m stuck in back-to-back meetings so just reply here once it\'s done, don\'t call the office. Keep this between us for now.',
+    isPhish:true, flags:['domain','urgency','secrecy'],
+  },
+  {
+    id:'s7', from:'"Forgewell" <notifications@forgewell.dev>', subject:'New comment on your pull request #482',
+    body:'alex-chen commented on "Fix pagination bug in orders API": "Looks good, one small nit on error handling — see inline comment." View the discussion on forgewell.dev.',
+    isPhish:false, flags:[],
+  },
+  {
+    id:'s8', from:'"Prize Notification" <winner@luckydraw-rewards.biz>', subject:'Congratulations! You\'ve been selected for a $500 reward',
+    body:'You have been randomly selected to receive a $500 shopping reward! Claim within 30 minutes or your prize will be forfeited. Complete a short form with your details to claim your prize now.',
+    isPhish:true, flags:['toogoodtobetrue','urgency','link'],
+  },
+];
+const FLAG_LABELS = {
+  domain:'Suspicious sender domain', urgency:'Manufactured urgency', greeting:'Generic greeting',
+  link:'Link/domain mismatch', grammar:'Odd grammar or phrasing', secrecy:'Asks for secrecy / bypass normal process',
+  toogoodtobetrue:'Too-good-to-be-true offer',
+};
+const SIM_MAX_SCORE = SIM_EMAILS.reduce((sum,e)=> sum + 10 + (e.isPhish ? e.flags.length*5 : 0), 0);
+
+let simState = {}; // id -> {classified, flagsPicked:[], scored:false, points:0}
+SIM_EMAILS.forEach(e=> simState[e.id] = {classified:null, flagsPicked:[], scored:false, points:0});
+let simScore = 0;
+
+function renderSim(){
+  const list = document.getElementById('simList');
+  list.innerHTML = '';
+  document.getElementById('simScoreReadout').innerHTML = `SCORE: <b class="mono" style="color:var(--cyan)">${simScore}</b> / ${SIM_MAX_SCORE}`;
+  const remaining = SIM_EMAILS.filter(e=>!simState[e.id].scored).length;
+  document.getElementById('simRemaining').textContent = remaining;
+
+  SIM_EMAILS.forEach(e=>{
+    const st = simState[e.id];
+    const item = document.createElement('div');
+    item.className = 'sim-item';
+    let dotClass = '';
+    if(st.scored){ dotClass = (st.classified===e.isPhish) ? 'done-correct' : 'done-wrong'; }
+    item.innerHTML = `
+      <div class="sim-summary" data-id="${e.id}">
+        <span class="sim-status-dot ${dotClass}"></span>
+        <div><div class="sim-from">${e.from}</div><div class="sim-subject">${e.subject}</div></div>
+        <span class="sim-badge">${st.scored ? (st.classified===e.isPhish ? 'RESOLVED · CORRECT' : 'RESOLVED · MISSED') : 'UNREAD'}</span>
+      </div>
+      <div class="sim-detail" id="detail-${e.id}">
+        <div class="sim-mailbody">
+          <div class="mrow"><b>From:</b>&nbsp;${e.from}</div>
+          <div class="mrow"><b>Subject:</b>&nbsp;${e.subject}</div>
+          <div class="mtext">${e.body}</div>
+        </div>
+        <div class="sim-choice-row">
+          <button class="choice-btn ${st.classified===true?'sel-phish':''}" data-id="${e.id}" data-choice="phish" ${st.scored?'disabled':''}>🚩 Mark as Phishing</button>
+          <button class="choice-btn ${st.classified===false?'sel-legit':''}" data-id="${e.id}" data-choice="legit" ${st.scored?'disabled':''}>✓ Mark as Legitimate</button>
+        </div>
+        ${(st.classified===true) ? `<div class="flag-select" id="flags-${e.id}">
+          ${Object.keys(FLAG_LABELS).map(fk=>`<span class="flag-opt ${st.flagsPicked.includes(fk)?'picked':''}" data-id="${e.id}" data-flag="${fk}">${FLAG_LABELS[fk]}</span>`).join('')}
+        </div>` : ''}
+        ${(st.classified!==null && !st.scored) ? `<button class="btn primary" data-submit="${e.id}" style="margin-top:6px;">Submit assessment</button>` : ''}
+        <div class="sim-feedback ${st.scored?'show '+(st.classified===e.isPhish?'good':'bad'):''}" id="fb-${e.id}">
+          ${st.scored ? simFeedbackText(e, st) : ''}
+        </div>
+      </div>
+    `;
+    list.appendChild(item);
+  });
+  attachSimHandlers();
+  checkSimComplete();
+}
+
+function simFeedbackText(e, st){
+  if(st.classified === e.isPhish){
+    if(e.isPhish){
+      const correctFlags = st.flagsPicked.filter(f=>e.flags.includes(f));
+      return `Correct — this was phishing. You identified ${correctFlags.length}/${e.flags.length} of the real red flags: ${e.flags.map(f=>FLAG_LABELS[f]).join(', ')}.`;
+    }
+    return `Correct — this one was legitimate. No suspicious domain, no urgency pressure, no unexpected link.`;
+  } else {
+    if(e.isPhish){
+      return `Missed it — this was actually phishing. Red flags: ${e.flags.map(f=>FLAG_LABELS[f]).join(', ')}.`;
+    }
+    return `False alarm — this was a legitimate message. Not every unfamiliar email is malicious; look for concrete red flags, not just unfamiliarity.`;
+  }
+}
+
+function attachSimHandlers(){
+  document.querySelectorAll('.sim-summary').forEach(el=>{
+    el.onclick = ()=>{
+      document.getElementById('detail-'+el.dataset.id).classList.toggle('open');
+    };
+  });
+  document.querySelectorAll('.choice-btn').forEach(btn=>{
+    btn.onclick = (ev)=>{
+      ev.stopPropagation();
+      const id = btn.dataset.id;
+      if(simState[id].scored) return;
+      simState[id].classified = (btn.dataset.choice === 'phish');
+      if(btn.dataset.choice !== 'phish') simState[id].flagsPicked = [];
+      renderSim();
+      document.getElementById('detail-'+id).classList.add('open');
+    };
+  });
+  document.querySelectorAll('.flag-opt').forEach(chip=>{
+    chip.onclick = (ev)=>{
+      ev.stopPropagation();
+      const id = chip.dataset.id, flag = chip.dataset.flag;
+      if(simState[id].scored) return;
+      const arr = simState[id].flagsPicked;
+      const idx = arr.indexOf(flag);
+      if(idx>-1) arr.splice(idx,1); else arr.push(flag);
+      renderSim();
+      document.getElementById('detail-'+id).classList.add('open');
+    };
+  });
+  document.querySelectorAll('[data-submit]').forEach(btn=>{
+    btn.onclick = async (ev)=>{
+      ev.stopPropagation();
+      const id = btn.dataset.submit;
+      const e = SIM_EMAILS.find(x=>x.id===id);
+      const st = simState[id];
+      let pts = 0;
+      if(st.classified === e.isPhish){
+        pts += 10;
+        if(e.isPhish){
+          pts += st.flagsPicked.filter(f=>e.flags.includes(f)).length * 5;
+        }
+      }
+      st.scored = true;
+      st.points = pts;
+      simScore += pts;
+      renderSim();
+      document.getElementById('detail-'+id).classList.add('open');
+      await maybeFinishSim();
+    };
+  });
+}
+
+async function checkSimComplete(){
+  const allDone = SIM_EMAILS.every(e=>simState[e.id].scored);
+  const box = document.getElementById('simSummaryBox');
+  if(allDone){
+    const correct = SIM_EMAILS.filter(e=>simState[e.id].classified===e.isPhish).length;
+    box.style.display='block';
+    box.innerHTML = `<b style="color:var(--cyan)">Inbox cleared.</b> You correctly classified ${correct}/8 messages for a final score of ${simScore}/${SIM_MAX_SCORE}. Your best simulator score is saved to your profile below.`;
+  } else {
+    box.style.display='none';
+  }
+}
+async function maybeFinishSim(){
+  const allDone = SIM_EMAILS.every(e=>simState[e.id].scored);
+  if(allDone){
+    PROGRESS.simDone = true;
+    if(simScore > PROGRESS.simBest) PROGRESS.simBest = simScore;
+    await saveProgress(PROGRESS);
+    updateHUD();
+    refreshBoardUnlock();
+    showToast('Simulator complete — score saved.');
+    checkSimComplete();
+    maybeAutoGeneratePDF();
+  }
+}
+
+/* ============================================================
+   QZ-07 — quiz
+   ============================================================ */
+const QUIZ = [
+  {q:'A message claims to be from your bank and says your account will be closed in 2 hours unless you verify your details immediately. What tactic is this?', opts:['Baiting','Urgency / fear pressure','Quid pro quo','Tailgating'], a:1, ex:'Manufactured urgency pressures you to act before you think it through — one of the most common phishing tells.'},
+  {q:'You hover over a link that displays as "Sign in to your account" and the real destination shown is a completely different domain. What should you do?', opts:['Click it — the visible text looks right','Don\'t click; the link text and destination don\'t match','Reply asking if it\'s legitimate','Forward it to a friend to check first'], a:1, ex:'When link text and actual destination disagree, trust the destination — and don\'t click at all if you\'re unsure.'},
+  {q:'What does "spear phishing" mean?', opts:['Phishing blasted to a huge random list','Phishing tailored to a specific person using real personal details','Phishing conducted only by phone','Phishing that only delivers ransomware'], a:1, ex:'Spear phishing is personalized — attackers research the target to make the message far more convincing.'},
+  {q:'"Whaling" specifically targets:', opts:['Random consumers','Help desk staff','Senior executives — the "big fish"','Social media influencers'], a:2, ex:'Whaling is spear phishing aimed at high-value targets like executives, who can authorize large transactions.'},
+  {q:'A caller claims to be from IT and asks you to read back your one-time passcode to "fix an urgent issue." This is:', opts:['Vishing (voice phishing)','Smishing','Tailgating','Pharming'], a:0, ex:'Vishing is social engineering over the phone. Legitimate IT staff never need your actual passcode or password.'},
+  {q:'Which of these does a padlock / HTTPS icon in the address bar actually guarantee?', opts:['The site is not run by scammers','The connection is encrypted — nothing about who runs the site','The site has been verified by your bank','The site can\'t contain a fake login form'], a:1, ex:'HTTPS only means traffic is encrypted in transit. Attackers can and do get valid certificates for phishing sites.'},
+  {q:'What is "typosquatting"?', opts:['Sending emails full of typos on purpose','Registering lookalike domains with subtle misspellings','Auto-correcting phishing text before sending','A firewall bypass technique'], a:1, ex:'Example: paypa1.com (digit "1" instead of "l"), or rnicrosoft.com ("rn" instead of "m").'},
+  {q:'An email offers a free gift card for completing a short "survey" that asks for your login credentials. This tactic is:', opts:['Pretexting','Baiting','Tailgating','Whaling'], a:1, ex:'Baiting dangles something enticing to lure the victim into giving up information or clicking something risky.'},
+  {q:'Someone in a delivery uniform, arms full of boxes, asks you to hold the secure badge-access door open. This is:', opts:['Tailgating / piggybacking','Smishing','Email pretexting','Business email compromise'], a:0, ex:'Tailgating exploits politeness to gain physical access without ever swiping a badge.'},
+  {q:'You get a text saying "Your package couldn\'t be delivered, reschedule here: [link]." This is:', opts:['Vishing','Smishing (SMS phishing)','Pretexting','Whaling'], a:1, ex:'Smishing is phishing delivered by text message — very common with fake delivery and toll notifications.'},
+  {q:'In a Business Email Compromise (BEC) attack, attackers typically:', opts:['Attach obvious malware to every message','Impersonate an executive or vendor to trick finance staff into wiring money','Only ever target personal Gmail accounts','Always ask specifically for gift cards'], a:1, ex:'BEC relies on impersonation and trust, not malware — which is part of why it\'s so hard to filter automatically.'},
+  {q:'What is "pretexting"?', opts:['Sending a text message before calling someone','Creating a fabricated scenario or identity to manipulate someone into revealing information','A type of malware attachment','Testing phishing emails internally before sending them'], a:1, ex:'Pretexting is the invented story or persona — "the auditor," "the new vendor" — that makes a request seem legitimate.'},
+  {q:'You\'re unsure if an urgent wire-transfer request from "your CEO" is real. What\'s the safest next step?', opts:['Reply to the email to confirm','Wire a small amount first as a test','Call the CEO on a known number — not one from the message — to verify','Ask a coworker over the same email thread'], a:2, ex:'Always verify through an independent channel you already trust, never through contact details supplied by the suspicious message itself.'},
+  {q:'A phishing email includes a Word document urging you to click "Enable Content" or "Enable Macros." Why is this dangerous?', opts:['It just slows down your computer','Macros can execute malicious code on your device','It uses excessive storage space','It isn\'t actually dangerous, just annoying'], a:1, ex:'Macro-enabled documents are a classic way to get malicious code to run once a target grants permission.'},
+  {q:'What\'s the single most effective protection against a password that gets phished?', opts:['A longer email signature','Multi-factor authentication (MFA)','Changing your password\'s font','Reusing the same password everywhere for consistency'], a:1, ex:'Even if a password is stolen, MFA can stop an attacker from completing the login with it.'},
+];
+
+let quizIdx = 0, quizScore = 0, quizAnswered = false;
+
+function renderQuiz(){
+  const shell = document.getElementById('quizShell');
+  if(quizIdx >= QUIZ.length){
+    renderQuizFinal();
+    return;
+  }
+  const item = QUIZ[quizIdx];
+  shell.innerHTML = `
+    <div class="quiz-progress-row"><span>QUESTION ${quizIdx+1} / ${QUIZ.length}</span><span>SCORE ${quizScore}</span></div>
+    <div class="quiz-bar"><div class="quiz-bar-fill" style="width:${(quizIdx/QUIZ.length)*100}%"></div></div>
+    <div class="quiz-q">${item.q}</div>
+    <div class="quiz-opts" id="quizOpts">
+      ${item.opts.map((o,i)=>`<button class="quiz-opt" data-i="${i}"><span class="letter">${String.fromCharCode(65+i)}</span>${o}</button>`).join('')}
+    </div>
+    <div class="quiz-explain" id="quizExplain">${item.ex}</div>
+    <button class="btn primary" id="quizNextBtn" style="display:none;">Next question →</button>
+  `;
+  quizAnswered = false;
+  document.querySelectorAll('.quiz-opt').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(quizAnswered) return;
+      quizAnswered = true;
+      const chosen = parseInt(btn.dataset.i);
+      document.querySelectorAll('.quiz-opt').forEach(b=>b.disabled=true);
+      if(chosen === item.a){
+        btn.classList.add('correct');
+        quizScore++;
+      } else {
+        btn.classList.add('incorrect');
+        document.querySelector(`.quiz-opt[data-i="${item.a}"]`).classList.add('correct');
+      }
+      document.getElementById('quizExplain').classList.add('show');
+      document.getElementById('quizNextBtn').style.display = 'inline-flex';
+    };
+  });
+  document.getElementById('quizNextBtn').onclick = ()=>{ quizIdx++; renderQuiz(); };
+}
+
+async function renderQuizFinal(){
+  const shell = document.getElementById('quizShell');
+  const pct = Math.round((quizScore/QUIZ.length)*100);
+  let verdict = pct>=87 ? 'Sharp eye — you\'re phishing-resistant.' : pct>=60 ? 'Solid grasp — review the misses above.' : 'Worth a second pass through the material above.';
+  shell.innerHTML = `
+    <div class="quiz-score-screen">
+      <div class="quiz-score-num">${quizScore}/${QUIZ.length}</div>
+      <p style="color:var(--muted); margin-top:10px;">${verdict}</p>
+      <div class="cta-row" style="justify-content:center;">
+        <button class="btn primary" id="quizRetake">Retake quiz</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('quizRetake').onclick = ()=>{ quizIdx=0; quizScore=0; renderQuiz(); };
+  PROGRESS.quizDone = true;
+  PROGRESS.quizAttempts++;
+  if(quizScore > PROGRESS.quizBest) PROGRESS.quizBest = quizScore;
+  await saveProgress(PROGRESS);
+  updateHUD();
+  refreshBoardUnlock();
+  showToast('Quiz complete — score saved.');
+  maybeAutoGeneratePDF();
+}
+
+/* ============================================================
+   BOARD-08 — leaderboard + certificate
+   ============================================================ */
+async function renderLeaderboard(){
+  const board = await loadLeaderboard();
+  const body = document.getElementById('lbBody');
+  body.innerHTML = board.length ? board.map((e,i)=>`<tr><td class="rank">${i+1}</td><td>${escapeHtml(e.name)}</td><td class="score">${e.score}</td></tr>`).join('')
+    : `<tr><td colspan="3" style="color:var(--muted-dim); text-align:center; padding:20px 0;">No entries yet — be the first.</td></tr>`;
+}
+function escapeHtml(s){ return s.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function refreshBoardUnlock(){
+  const unlocked = PROGRESS.simDone && PROGRESS.quizDone;
+  document.getElementById('lbSubmitBtn').disabled = !unlocked;
+  document.getElementById('lbLockedNote').style.display = unlocked ? 'none':'block';
+  document.getElementById('certDownloadBtn').disabled = !unlocked;
+  if(unlocked){
+    document.getElementById('certName').textContent = 'Ready — enter your name in the leaderboard field to generate';
+  }
+}
+
+/* ============================================================
+   PDF RESULTS CERTIFICATE — client-side generation via jsPDF
+   No server round-trip: the whole PDF is built in the browser
+   from data already held in PROGRESS.
+   ============================================================ */
+let autoPdfFired = false; // resets each page load; prevents re-firing on every revisit
+
+function buildCertificatePDF(name){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation:'landscape', unit:'pt', format:'a4' });
+  const W = doc.internal.pageSize.getWidth();
+  const H = doc.internal.pageSize.getHeight();
+
+  doc.setFillColor(10,15,28); doc.rect(0,0,W,H,'F');
+  doc.setDrawColor(94,234,212); doc.setLineWidth(2);
+  doc.rect(26,26,W-52,H-52);
+  doc.setDrawColor(38,50,82); doc.setLineWidth(0.75);
+  doc.rect(34,34,W-68,H-68);
+
+  doc.setTextColor(94,234,212); doc.setFont('helvetica','normal'); doc.setFontSize(11);
+  doc.text('C E R T I F I C A T E   O F   C O M P L E T I O N', W/2, 92, {align:'center'});
+
+  doc.setTextColor(234,240,251); doc.setFont('helvetica','bold'); doc.setFontSize(25);
+  doc.text('Phishing & Social Engineering Defense Training', W/2, 128, {align:'center'});
+
+  doc.setFontSize(12.5); doc.setTextColor(143,160,196); doc.setFont('helvetica','normal');
+  doc.text('This certifies that', W/2, 168, {align:'center'});
+
+  doc.setFontSize(30); doc.setTextColor(94,234,212); doc.setFont('helvetica','bold');
+  doc.text(name, W/2, 208, {align:'center'});
+
+  doc.setDrawColor(38,50,82); doc.setLineWidth(1);
+  doc.line(W/2-170, 222, W/2+170, 222);
+
+  doc.setFontSize(11.5); doc.setTextColor(143,160,196); doc.setFont('helvetica','normal');
+  doc.text('has completed the Phish_Academytraining module, demonstrating the ability to recognize', W/2, 248, {align:'center'});
+  doc.text('phishing emails, spoofed websites, and common social engineering tactics.', W/2, 264, {align:'center'});
+
+  const statsY = 312;
+  const shieldPct = Math.round((PROGRESS.checklist.length/CHECKLIST.length)*100);
+  const stats = [
+    ['QUIZ SCORE', `${PROGRESS.quizBest} / ${QUIZ.length}`],
+    ['SIMULATOR SCORE', `${PROGRESS.simBest} / ${SIM_MAX_SCORE}`],
+    ['SHIELD STRENGTH', `${shieldPct}%`],
+  ];
+  const colW = (W-160)/3;
+  stats.forEach((s,i)=>{
+    const x = 80 + colW*i + colW/2;
+    doc.setDrawColor(38,50,82); doc.setLineWidth(0.5);
+    if(i>0) doc.line(80+colW*i, statsY-26, 80+colW*i, statsY+8);
+    doc.setFontSize(21); doc.setTextColor(61,220,151); doc.setFont('helvetica','bold');
+    doc.text(s[1], x, statsY, {align:'center'});
+    doc.setFontSize(9); doc.setTextColor(143,160,196); doc.setFont('helvetica','normal');
+    doc.text(s[0], x, statsY+16, {align:'center'});
+  });
+
+  doc.setFontSize(9.5); doc.setTextColor(93,108,143); doc.setFont('helvetica','normal');
+  doc.text(`Issued ${new Date().toLocaleDateString()} · Phish_AcademyTraining Module`, W/2, H-52, {align:'center'});
+  doc.text('This is an educational exercise, not a professional security certification.', W/2, H-38, {align:'center'});
+
+  return doc;
+}
+
+function currentCertName(){
+  const raw = document.getElementById('lbNameInput').value.trim();
+  return raw || 'Security Trainee';
+}
+
+function downloadCertificatePDF(){
+  if(!(PROGRESS.simDone && PROGRESS.quizDone)) return;
+  const name = currentCertName();
+  const doc = buildCertificatePDF(name);
+  const safeName = name.replace(/[^a-z0-9]+/gi,'-').toLowerCase();
+  doc.save(`phish-academy-certificate-${safeName}.pdf`);
+  document.getElementById('certName').textContent = name;
+  document.getElementById('certMeta').textContent = `Quiz: ${PROGRESS.quizBest}/${QUIZ.length} · Simulator: ${PROGRESS.simBest}/${SIM_MAX_SCORE} · Shield: ${Math.round((PROGRESS.checklist.length/CHECKLIST.length)*100)}% · ${new Date().toLocaleDateString()}`;
+}
+
+// Auto-generate the moment both modules are complete IN THIS SESSION, if a name is already present.
+function maybeAutoGeneratePDF(){
+  if(autoPdfFired) return;
+  if(!(PROGRESS.simDone && PROGRESS.quizDone)) return;
+  const nameField = document.getElementById('lbNameInput').value.trim();
+  if(!nameField) return; // no name yet — wait for the user to click the button instead
+  autoPdfFired = true;
+  downloadCertificatePDF();
+  showToast('Results complete — your PDF certificate downloaded automatically.');
+}
+
+document.getElementById('certDownloadBtn').addEventListener('click', ()=>{
+  autoPdfFired = true; // manual click also counts, prevents a duplicate auto-download later
+  downloadCertificatePDF();
+});
+
+document.getElementById('lbNameInput').addEventListener('change', ()=>{ maybeAutoGeneratePDF(); });
+
+document.getElementById('lbSubmitBtn').addEventListener('click', async ()=>{
+  const name = document.getElementById('lbNameInput').value.trim();
+  if(!name){ showToast('Enter a name first.'); return; }
+  const total = PROGRESS.quizBest*10 + PROGRESS.simBest;
+  const board = await pushLeaderboard({name, score: total, date: new Date().toISOString().slice(0,10)});
+  renderLBFromData(board);
+  autoPdfFired = true;
+  downloadCertificatePDF();
+  showToast('Added to leaderboard — PDF certificate downloaded.');
+});
+function renderLBFromData(board){
+  const body = document.getElementById('lbBody');
+  body.innerHTML = board.length ? board.map((e,i)=>`<tr><td class="rank">${i+1}</td><td>${escapeHtml(e.name)}</td><td class="score">${e.score}</td></tr>`).join('')
+    : `<tr><td colspan="3" style="color:var(--muted-dim); text-align:center; padding:20px 0;">No entries yet — be the first.</td></tr>`;
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(async function init(){
+  PROGRESS = await loadProgress();
+  renderShield();
+  updateHUD();
+  refreshBoardUnlock();
+  await renderLeaderboard();
+  renderSim();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
